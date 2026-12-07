@@ -247,6 +247,17 @@ static void on_nmea(char *s) {
     if (strstr(s, "TXT,")) {                     // boot banner: "HW UBX-G60xx 00040007" etc.
         Serial.print("# GNSS ");
         Serial.println(s);
+        const char *hw = strstr(s, "HW UBX-");
+        if (hw && gps_hw == "?") {
+            const char *sp = strchr(hw + 3, ' ');
+            if (sp) gps_hw = String(sp + 1).substring(0, 8);
+        }
+        const char *mod = strstr(s, "MOD=");
+        if (mod) {
+            gps_mod = String(mod + 4);
+            int st = gps_mod.indexOf('*');
+            if (st >= 0) gps_mod = gps_mod.substring(0, st);
+        }
     }
     char buf[128];
     strncpy(buf, s, sizeof(buf) - 1);
@@ -344,7 +355,8 @@ static void gps_begin() {
                 t0 = millis();
                 while (millis() - t0 < 700 && gps_hw == "?") gps_pump();
             }
-            if (gps_hw == "?") Serial.println("# GNSS: no MON-VER reply (not u-blox?)");
+            if (gps_hw == "?") Serial.println("# GNSS: chip not identified (no banner, no MON-VER reply)");
+            else Serial.printf("# GNSS hw %s %s\n", gps_hw.c_str(), gps_mod.c_str());
             return;
         }
         Serial1.end();
