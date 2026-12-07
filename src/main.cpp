@@ -1,4 +1,5 @@
 // GNSS PPS marker transmitter (LilyGO T-Beam v1.1: ESP32 + SX1276 + u-blox NEO-6M / NEO-M8N)
+// Copyright (C) 2026 slash-bit. GPL-3.0-or-later, see LICENSE.
 //
 // On every GNSS PPS rising edge the SX1276 sends one short FSK packet that
 // carries the UTC second of that edge. An RTL-SDR records it next to the
@@ -17,6 +18,9 @@
 #include "soc/gpio_reg.h"
 #include "soc/gpio_struct.h"
 
+#ifndef FW_VERSION
+#define FW_VERSION "dev"
+#endif
 #ifndef MARKER_FREQ_HZ
 #define MARKER_FREQ_HZ 868050000UL
 #endif
@@ -478,7 +482,7 @@ static void status() {
 void setup() {
     Serial.begin(115200);
     delay(200);
-    Serial.println("\n# GNSS-PPS-Marker " __DATE__ " " __TIME__);
+    Serial.println("\n# GNSS-PPS-Marker v" FW_VERSION " (" __DATE__ " " __TIME__ ")");
     Serial.println("# commands: ? status, x toggle TX, n toggle NMEA echo, v poll GNSS version");
     pinMode(PIN_PPS, INPUT);
     pinMode(PIN_DIO0, INPUT);
