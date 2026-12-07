@@ -17,7 +17,7 @@ These protocols share the 868 MHz band by **time slots locked to GNSS time**. Fo
 
 The test bench records the band with an RTL-SDR and decodes every burst: sync word, CRC, decoded fields, carrier frequency and slot timing. Without a time reference in the recording, slot phase was only known to about ±20 ms. The I/Q samples carry no timestamps, the capture start is known only from the PC clock, and USB buffering adds tens of milliseconds of uncertainty. Sending PPS to the PC over serial does not help, for the same reason. The reference has to be **inside the RF recording**, and that is what this transmitter provides.
 
-The analysis software (`tools/sdr` in the SoftRF-PlatformIO project) finds the markers automatically. With two or more markers in a capture it:
+Any SDR that records 868.05 MHz along with the device under test can use the markers: an RTL-SDR with `rtl_sdr`, an Airspy, a HackRF or similar. The analysis tool used with this project will be published in its own repository; until then, [Using the markers in your own analysis](#using-the-markers-in-your-own-analysis) describes the steps. With two or more markers in a capture, the analysis:
 
 - fits sample index to UTC, so every burst gets an exact UTC time and slot phase, and the slot tolerance tightens from ±20 ms to ±2 ms;
 - measures the SDR's own clock error in ppm from the sample count between markers. On the RTL-SDR Blog V3 the RTL2832U sample clock and the R820T tuner LO share one 28.8 MHz TCXO, so the same figure corrects the measured **carrier frequency** of the device under test to about ±0.1–0.2 ppm;
@@ -123,8 +123,8 @@ The project uses [PlatformIO](https://platformio.org) (Arduino framework on `esp
 ```
 git clone https://github.com/slash-bit/GNSS-PPS-Marker.git
 cd GNSS-PPS-Marker
-pio run -t upload          # set upload_port / monitor_port in platformio.ini first (COM5 there)
-pio device monitor --dtr 0 --rts 0
+pio run -t upload                    # PlatformIO picks the serial port; add --upload-port <port> to choose
+pio device monitor --dtr 0 --rts 0   # add --port <port> to choose
 ```
 
 Build options in `platformio.ini`:
