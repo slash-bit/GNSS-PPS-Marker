@@ -6,6 +6,7 @@
 [![Platform: ESP32](https://img.shields.io/badge/platform-ESP32-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/en/products/socs/esp32)
 [![Board: LilyGO T-Beam v1.1](https://img.shields.io/badge/board-LilyGO%20T--Beam%20v1.1-2ea44f)](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
 [![Band: 868 MHz](https://img.shields.io/badge/band-868%20MHz%20SRD-lightgrey)](#regulatory-note)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/vladbelayev)
 
 A GNSS-locked time marker for SDR recordings. On every GNSS PPS (pulse-per-second) edge, a LilyGO T-Beam transmits one short FSK packet that carries the UTC second of that edge. An RTL-SDR that records the device under test picks up the markers in the same capture. Every burst in the recording can then be timed against UTC **to about 1 µs, from the I/Q samples alone**. The PC clock, NTP and USB buffering drop out of the measurement.
 
@@ -155,6 +156,10 @@ The on-air payload has its own **format version** (byte 2). It changes only when
 ## Regulatory note
 
 In Europe, 868.0–868.6 MHz (ERC/REC 70-03 band h1.4) allows 25 mW e.r.p. at a 1 % duty cycle; this transmitter sends 1.68 ms per second (0.17 %) at 2 dBm. With ±25 kHz deviation at 100 kbit/s the signal is about 150 kHz wide, so its lower edge reaches just below 868.0 MHz. **Keep it on the bench:** lowest power, and a dummy load, an attenuator or a short wire next to the SDR. Check your own local regulations before transmitting.
+
+## Support
+
+If this project is useful to you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/vladbelayev).
 
 ## License
 
